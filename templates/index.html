@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Prediction Market Deviation Detector</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0e1116; color: #e6edf3; margin: 0; padding: 24px;
+    }
+    h1 { margin: 0 0 4px; font-size: 22px; }
+    .sub { color: #7d8590; margin-bottom: 18px; }
+    .controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 16px; }
+    .controls label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #7d8590; }
+    .controls input { background: #161b22; border: 1px solid #30363d; color: #e6edf3;
+      padding: 6px 8px; border-radius: 6px; width: 110px; }
+    .controls button { background: #238636; border: 0; color: white; padding: 8px 14px;
+      border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .controls button:disabled { opacity: 0.6; cursor: progress; }
+    .meta { color: #7d8590; font-size: 12px; margin-bottom: 12px; }
+    .errors { background: #3c1e1e; color: #ffb4b4; padding: 8px 12px;
+      border-radius: 6px; font-size: 12px; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #21262d;
+      font-size: 13px; vertical-align: top; }
+    th { background: #161b22; color: #7d8590; font-weight: 600;
+      position: sticky; top: 0; }
+    .dev { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .src { font-size: 11px; padding: 2px 6px; border-radius: 999px;
+      background: #21262d; color: #c9d1d9; display: inline-block; margin-right: 6px; }
+    .src-kalshi { background: #1f6feb33; color: #79c0ff; }
+    .src-polymarket { background: #8957e533; color: #d2a8ff; }
+    .price { font-variant-numeric: tabular-nums; color: #c9d1d9; }
+    a { color: #79c0ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .empty { color: #7d8590; padding: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Prediction Market Deviation Detector</h1>
+  <div class="sub">Cross-venue price gaps across Kalshi, Polymarket, and sportsbooks.</div>
+
+  <div class="controls">
+    <label>Min deviation (prob)
+      <input id="minDev" type="number" step="0.01" min="0" max="1" value="0.05" />
+    </label>
+    <label>Title similarity (0-100)
+      <input id="sim" type="number" step="1" min="0" max="100" value="80" />
+    </label>
+    <button id="refresh">Refresh</button>
+    <button id="hardRefresh" style="background:#1f6feb">Force re-fetch</button>
+  </div>
+
+  <div id="meta" class="meta"></div>
+  <div id="errors" class="errors" hidden></div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Δ</th>
+        <th>Market A</th>
+        <th>Market B</th>
+        <th>Sim</th>
+      </tr>
+    </thead>
+    <tbody id="rows">
+      <tr><td colspan="4" class="empty">Loading…</td></tr>
+    </tbody>
+  </table>
+
+<script>
+async function load(force) {
+  const minDev = document.getElementById('minDev').value;
+  const sim = document.getElementById('sim').value;
+  const btn = document.getElementById(force ? 'hardRefresh' : 'refresh');
+  btn.disabled = true;
+  try {
+    const params = new URLSearchParams({ min_deviation: minDev, similarity: sim });
+    if (force) params.set('refresh', '1');
+    const res = await fetch('/api/deviations?' + params);
+    const data = await res.json();
+    render(data);
+  } catch (e) {
+    document.getElementById('rows').innerHTML =
+      `<tr><td colspan="4" class="empty">Error: ${e}</td></tr>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function render(data) {
+  const counts = Object.entries(data.source_counts || {})
+    .map(([k, v]) => `${k}: ${v}`).join(' · ');
+  const when = data.fetched_at
+    ? new Date(data.fetched_at * 1000).toLocaleTimeString()
+    : '—';
+  document.getElementById('meta').textContent =
+    `Fetched ${when} · ${counts || 'no markets'} · ${data.pairs.length} pairs above threshold`;
+
+  const errBox = document.getElementById('errors');
+  if (data.errors && Object.keys(data.errors).length) {
+    errBox.hidden = false;
+    errBox.textContent = 'Errors: ' + Object.entries(data.errors)
+      .map(([k, v]) => `${k} → ${v}`).join(' | ');
+  } else {
+    errBox.hidden = true;
+  }
+
+  const rows = document.getElementById('rows');
+  if (!data.pairs.length) {
+    rows.innerHTML = '<tr><td colspan="4" class="empty">No deviations match the current filters.</td></tr>';
+    return;
+  }
+  rows.innerHTML = data.pairs.map(p => `
+    <tr>
+      <td class="dev">${p.deviation_pct.toFixed(1)}¢</td>
+      <td>${cell(p.a)}</td>
+      <td>${cell(p.b)}</td>
+      <td>${p.similarity}</td>
+    </tr>
+  `).join('');
+}
+
+function cell(side) {
+  const cls = 'src src-' + side.source.replace(/[^a-z]/gi, '');
+  const linkOpen = side.url ? `<a href="${side.url}" target="_blank" rel="noopener">` : '';
+  const linkClose = side.url ? '</a>' : '';
+  const price = (side.yes_price * 100).toFixed(1) + '¢';
+  return `<span class="${cls}">${side.source}</span>
+          <span class="price">${price}</span><br>
+          ${linkOpen}${escapeHtml(side.title)}${linkClose}`;
+}
+
+function escapeHtml(s) {
+  return (s || '').replace(/[&<>"']/g,
+    c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+document.getElementById('refresh').addEventListener('click', () => load(false));
+document.getElementById('hardRefresh').addEventListener('click', () => load(true));
+document.getElementById('minDev').addEventListener('change', () => load(false));
+document.getElementById('sim').addEventListener('change', () => load(false));
+
+load(false);
+</script>
+</body>
+</html>
