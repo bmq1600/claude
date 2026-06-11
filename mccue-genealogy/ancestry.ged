@@ -1,0 +1,140 @@
+0 HEAD
+1 SOUR ClaudeCode_McCueResearch
+2 VERS 1.0
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 DATE 11 JUN 2026
+1 NOTE Verified spine only. Immigrant generation deliberately omitted: UNKNOWN, no record obtained. Do not add nodes without a cited primary source.
+0 @I1@ INDI
+1 NAME Bryan /McCue/
+1 SEX M
+1 BIRT
+2 DATE 1990
+2 PLAC Bryn Mawr, Montgomery, Pennsylvania, USA
+1 NOTE Confidence: VERIFIED (self). Living person.
+1 FAMC @F2@
+0 @I2@ INDI
+1 NAME William H. /McCue/
+1 SEX M
+1 BIRT
+2 DATE ABT 1955
+1 DEAT
+2 DATE 3 JUN 2002
+2 PLAC Rosemont, Montgomery, Pennsylvania, USA
+1 NOTE Confidence: VERIFIED. Source: Philadelphia Inquirer obituary, 4 Jun 2002. Wife: Pamela (nee Kelly).
+1 FAMC @F3@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Pamela /Kelly/
+1 SEX F
+1 NOTE Confidence: VERIFIED (spouse of I2). Source: Philadelphia Inquirer obituary, 4 Jun 2002. Living/unknown.
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME William James /McCue/
+1 SEX M
+1 BIRT
+2 DATE 25 JUN 1925
+2 PLAC Philadelphia, Philadelphia, Pennsylvania, USA
+1 DEAT
+2 DATE 22 MAR 2013
+2 PLAC Rosemont, Montgomery, Pennsylvania, USA
+1 NOTE Confidence: VERIFIED. Sources: WWII draft registration card (PA Draft Registrations 1940-47); McConaghy Funeral Home obituary, 2013. Brothers: Howard, Jack (John).
+1 FAMC @F4@
+1 FAMS @F3@
+0 @I5@ INDI
+1 NAME Elizabeth M. /Morris/
+1 SEX F
+1 DEAT
+2 DATE 18 NOV 2009
+1 NOTE Confidence: VERIFIED (spouse of I4). Source: McConaghy Funeral Home obituary, 2013.
+1 FAMS @F3@
+0 @I6@ INDI
+1 NAME Howard Davis /McCue/
+1 SEX M
+1 BIRT
+2 DATE 13 APR 1889
+2 PLAC Cedar Hollow, Tredyffrin Twp, Chester, Pennsylvania, USA
+1 DEAT
+2 DATE 17 FEB 1974
+2 PLAC Strafford, Chester, Pennsylvania, USA
+1 NOTE Confidence: VERIFIED. FamilySearch person ID: GMPF-D5D (tree link is NOT itself a source; underlying attached records to be confirmed).
+1 FAMC @F5@
+1 FAMS @F4@
+0 @I7@ INDI
+1 NAME William L. /McCue/
+1 SEX M
+1 BIRT
+2 DATE APR 1856
+2 PLAC Pennsylvania, USA
+1 DEAT
+2 DATE 1919
+1 NOTE Confidence: VERIFIED. FamilySearch person ID: 279S-N7K. Head of household, Willistown Twp, Chester Co (1900 US Census). Married ABT 1881. 1900 census states BOTH his parents were born in Ireland (names not given by that record).
+1 FAMC @F6@
+1 FAMS @F5@
+0 @I8@ INDI
+1 NAME Elizabeth J. /McConnell/
+1 SEX F
+1 BIRT
+2 DATE ABT 1855
+2 PLAC Pennsylvania, USA
+1 DEAT
+2 DATE 1926
+1 NOTE Confidence: VERIFIED. FamilySearch person ID: 279S-N72. 1920 US Census states BOTH her parents were born in Ireland (names not given by that record).
+1 FAMC @F7@
+1 FAMS @F5@
+0 @I9@ INDI
+1 NAME _UNKNOWN_ /McCue/
+1 SEX M
+1 BIRT
+2 PLAC Ireland
+1 NOTE FRONTIER. Confidence: UNKNOWN. Father of William L. McCue (I7). Born Ireland per 1900 US Census of his son; emigrated before 1856. NAME NOT ESTABLISHED BY ANY RECORD. Do not name without the 1860 census head-of-household and/or William L. McCue's 1919 PA death certificate. County/townland: UNKNOWN.
+1 FAMS @F6@
+0 @I10@ INDI
+1 NAME _UNKNOWN_ /_UNKNOWN_/
+1 SEX F
+1 BIRT
+2 PLAC Ireland
+1 NOTE FRONTIER. Confidence: UNKNOWN. Mother of William L. McCue (I7). Born Ireland per 1900 US Census. Maiden name and origin UNKNOWN. Best source to name her: 1919 PA death certificate of William L. McCue.
+1 FAMS @F6@
+0 @I11@ INDI
+1 NAME _UNKNOWN_ /McConnell/
+1 SEX M
+1 BIRT
+2 PLAC Ireland
+1 NOTE FRONTIER. Confidence: UNKNOWN. Father of Elizabeth J. McConnell (I8). Born Ireland per 1920 US Census. NAME NOT ESTABLISHED. Best sources: 1860/1870 census head-of-household; Elizabeth's 1926 PA death certificate.
+1 FAMS @F7@
+0 @I12@ INDI
+1 NAME _UNKNOWN_ /_UNKNOWN_/
+1 SEX F
+1 BIRT
+2 PLAC Ireland
+1 NOTE FRONTIER. Confidence: UNKNOWN. Mother of Elizabeth J. McConnell (I8). Born Ireland per 1920 US Census. Maiden name UNKNOWN. Best source: Elizabeth's 1926 PA death certificate.
+1 FAMS @F7@
+0 @F2@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+0 @F3@ FAM
+1 HUSB @I4@
+1 WIFE @I5@
+1 CHIL @I2@
+0 @F4@ FAM
+1 HUSB @I6@
+1 CHIL @I4@
+0 @F5@ FAM
+1 HUSB @I7@
+1 WIFE @I8@
+1 CHIL @I6@
+1 MARR
+2 DATE ABT 1881
+0 @F6@ FAM
+1 HUSB @I9@
+1 WIFE @I10@
+1 CHIL @I7@
+0 @F7@ FAM
+1 HUSB @I11@
+1 WIFE @I12@
+1 CHIL @I8@
+0 TRLR
